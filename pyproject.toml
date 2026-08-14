@@ -1,0 +1,23 @@
+[project]
+name = "telegram-bot-finance-acounting"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "aiogram>=3.29.1",
+    "aiosqlite>=0.22.1",
+    "greenlet>=3.5.3",
+    "pydantic>=2.13.4",
+    "python-dotenv>=1.2.2",
+    "sqlalchemy>=2.0.51",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.3.0",
+    "ruff>=0.16.2",
+]
+
+[tool.ruff.lint]
+ignore = ["DTZ005", "DTZ007"]
