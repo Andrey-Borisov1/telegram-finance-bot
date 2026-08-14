@@ -85,12 +85,18 @@ async def finish_expense(
 
 
 @router.message(AddExpense.entering_comment)
-async def enter_expense_comment_handler(message: Message, state: FSMContext):
+async def enter_expense_comment_handler(
+    message: Message, state: FSMContext, user: User
+):
     if len(message.text) > 100:
         await message.answer("Максимальная длина комментария 100 символов")
         return
     await finish_expense(
-        message=message, state=state, tg_id=message.from_user.id, comment=message.text
+        message=message,
+        state=state,
+        tg_id=message.from_user.id,
+        comment=message.text,
+        user=user,
     )
 
 
